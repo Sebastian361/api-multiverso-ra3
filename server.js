@@ -21,6 +21,14 @@ app.use(passport.session());
 app.use(express.static("public"));
 app.use("/auth", authRoutes);
 app.use("/api/auth", authRoutes);
+app.get("/api/version", (req, res) => {
+  res.json({
+    servicio: "API del Multiverso",
+    version: "1.1.0",
+    entorno: "docker",
+    estado: "operativo"
+  });
+});
 app.use("/api", multiversoRoutes);
 
 app.use((req, res) => res.status(404).json({ error: "Ruta no encontrada" }));
