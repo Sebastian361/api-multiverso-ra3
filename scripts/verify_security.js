@@ -26,8 +26,10 @@ async function main() {
   await waitForServer();
   const secret = process.env.SECRET_KEY || "clave_secreta_multiverso_super_segura_2026";
 
-  const scenario1 = await request("/api/heroes");
-  if (scenario1.status !== 401) throw new Error(`Escenario 1: esperado 401, recibido ${scenario1.status}`);
+  const protectedReads = await Promise.all(["heroes", "misiones", "artefactos"].map((resource) => request(`/api/${resource}`)));
+  if (protectedReads.some((response) => response.status !== 401)) {
+    throw new Error(`Escenario 1: GET de lectura protegida esperado 401; recibidos ${protectedReads.map((response) => response.status).join(", ")}`);
+  }
 
   const altered = jwt.sign({ rol: "director" }, secret).slice(0, -3) + "xxx";
   const scenario2 = await request("/api/heroes", { headers: { Authorization: `Bearer ${altered}` } });

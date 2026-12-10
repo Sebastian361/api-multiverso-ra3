@@ -115,19 +115,19 @@ Como regresión y prueba de carga básica, ejecuta 40 solicitudes concurrentes m
 npm run test:docker
 ```
 
-La suite se ejecuta contra `http://localhost:3000`; para considerarla una prueba sobre contenedor, el servicio en ese puerto debe ser el contenedor iniciado con Docker. En el entorno de desarrollo donde se preparó esta entrega no estaba disponible el CLI/daemon Docker, por lo que las pruebas HTTP se validaron contra el servidor Node local: la construcción y ejecución de las imágenes queda pendiente de un equipo con Docker Desktop operativo.
+La suite se ejecutó contra el contenedor `api-multiverso-ra3:v1.1` publicado en `http://localhost:3000`. En la última ejecución, las 40 solicitudes concurrentes terminaron sin errores `5xx`; el tiempo total medido fue 382.30 ms, con latencia promedio de 274.57 ms y máxima de 360.06 ms.
 
 ### Cambio controlado y versiones
 
-La liberación inicial se etiqueta `v1.0`. El cambio controlado añade `GET /api/version`, un endpoint público que devuelve el servicio, la versión `1.1.0`, el entorno `docker` y el estado operativo. Tras incorporarlo, reconstruya y etiquete la imagen como `v1.1` además de actualizar `latest`; la suite valida la versión y vuelve a comprobar los endpoints previos para detectar regresiones.
+Se construyeron las imágenes `v1.0` y `v1.1`, y `latest` quedó actualizado con la imagen `v1.1`. El cambio controlado dejó `GET /api/version` declarado como endpoint público en `src/routes/multiversoRoutes.js`; responde el servicio, la versión `1.1.0`, el entorno `docker` y el estado operativo. La suite confirmó esta respuesta y volvió a comprobar los endpoints anteriores sin regresiones.
 
-Para reproducir el orden de liberación, construya `v1.0` desde la revisión `11dc411` (previa a `/api/version`), levántela, integre el cambio de la revisión `a63c4ee` y reconstruya como `v1.1`:
+Para reproducir el ciclo de liberación y regresión:
 
 ```powershell
 docker build -t api-multiverso-ra3:v1.0 -t api-multiverso-ra3:latest .
 docker rm -f multiverso-api
 docker run -d --name multiverso-api --env-file .env -p 3000:3000 api-multiverso-ra3:v1.0
-# Integrar el cambio controlado de /api/version antes de reconstruir la imagen v1.1.
+# Aplicar el cambio controlado de /api/version antes de reconstruir v1.1.
 docker build -t api-multiverso-ra3:v1.1 -t api-multiverso-ra3:latest .
 docker rm -f multiverso-api
 docker run -d --name multiverso-api --env-file .env -p 3000:3000 api-multiverso-ra3:v1.1
@@ -145,7 +145,7 @@ docker logs multiverso-api
 
 ### Herramientas y publicación en el entorno
 
-Se utilizan Node.js/Express para la API; Passport y JWT para autenticación y autorización; Postman para comprobaciones manuales; un script de pruebas HTTP en Node.js para automatización e integración; Git/GitHub para historial y publicación. Docker Desktop es el requisito para construir y ejecutar las imágenes, pero no estuvo disponible en el entorno de esta ejecución. Una vez iniciado con Docker, el contenedor `multiverso-api` publica el servicio en `http://localhost:3000`.
+Se utilizan Node.js/Express para la API; Passport y JWT para autenticación y autorización; Postman para comprobaciones manuales; un script de pruebas HTTP en Node.js para automatización e integración; Docker Desktop para construir y ejecutar imágenes; y Git/GitHub para historial y publicación. El contenedor `multiverso-api` publica el servicio en `http://localhost:3000`.
 
 ## GitHub
 

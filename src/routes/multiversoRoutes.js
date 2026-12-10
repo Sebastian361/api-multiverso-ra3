@@ -3,6 +3,15 @@ const { heroes, misiones, artefactos } = require("../data/multiversoData");
 const { verificarToken, autorizarRoles } = require("../middlewares/authMiddleware");
 
 const router = express.Router();
+router.get("/version", (req, res) => {
+  res.json({
+    servicio: "API del Multiverso",
+    version: "1.1.0",
+    entorno: "docker",
+    estado: "operativo"
+  });
+});
+
 router.use(verificarToken);
 
 const escribir = autorizarRoles("director", "comandante");

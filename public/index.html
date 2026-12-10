@@ -37,6 +37,22 @@
         <div class="user-chip"><span id="roleBadge">AGENTE</span><span id="userName"></span></div>
       </header>
       <div id="alertBox" class="alert hidden"></div>
+      <section class="jwt-panel">
+        <details>
+          <summary>Modo Diagnóstico JWT</summary>
+          <div class="jwt-grid">
+            <div><h3>Token activo</h3><textarea id="tokenView" readonly></textarea></div>
+            <div><h3>Header</h3><pre id="headerView"></pre><h3>Payload</h3><pre id="payloadView"></pre></div>
+          </div>
+          <div class="diagnostics">
+            <button data-test="none">Probar petición sin token (401)</button>
+            <button data-test="altered">Simular token alterado (401)</button>
+            <button data-test="agent">Probar acción con rol Agente (403)</button>
+            <button data-test="director">Probar acción con rol Director (200/201)</button>
+          </div>
+          <pre id="rawResponse" class="raw-response">Respuesta HTTP aparecerá aquí.</pre>
+        </details>
+      </section>
       <div id="cards" class="cards"></div>
     </section>
 
@@ -54,22 +70,6 @@
       <button id="deployBtn">Confirmar Despliegue</button>
     </aside>
 
-    <section class="jwt-panel">
-      <details>
-        <summary>Modo Diagnóstico JWT</summary>
-        <div class="jwt-grid">
-          <div><h3>Token activo</h3><textarea id="tokenView" readonly></textarea></div>
-          <div><h3>Header</h3><pre id="headerView"></pre><h3>Payload</h3><pre id="payloadView"></pre></div>
-        </div>
-        <div class="diagnostics">
-          <button data-test="none">Probar petición sin token (401)</button>
-          <button data-test="altered">Simular token alterado (401)</button>
-          <button data-test="agent">Probar acción con rol Agente (403)</button>
-          <button data-test="director">Probar acción con rol Director (200/201)</button>
-        </div>
-        <pre id="rawResponse" class="raw-response">Respuesta HTTP aparecerá aquí.</pre>
-      </details>
-    </section>
   </main>
   <script src="/app.js"></script>
 </body>

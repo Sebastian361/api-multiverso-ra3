@@ -7,9 +7,11 @@ let selectedArtifacts = new Map();
 
 const $ = (selector) => document.querySelector(selector);
 async function api(path, options = {}) {
-  const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
-  if (token) headers.Authorization = `Bearer ${token}`;
-  const response = await fetch(path, { ...options, headers });
+  const { auth = true, ...fetchOptions } = options;
+  const headers = { "Content-Type": "application/json", ...(fetchOptions.headers || {}) };
+  const hasExplicitAuthorization = Object.keys(headers).some((name) => name.toLowerCase() === "authorization");
+  if (auth && token && !hasExplicitAuthorization) headers.Authorization = `Bearer ${token}`;
+  const response = await fetch(path, { ...fetchOptions, headers });
   const text = await response.text();
   let body;
   try { body = text ? JSON.parse(text) : {}; } catch { body = { raw: text }; }
@@ -146,7 +148,7 @@ $("#logoutBtn").addEventListener("click", () => { localStorage.removeItem("multi
 document.querySelectorAll("[data-test]").forEach((button) => button.addEventListener("click", async () => {
   const test = button.dataset.test;
   let response;
-  if (test === "none") response = await api("/api/heroes", { headers: {} });
+  if (test === "none") response = await api("/api/heroes", { auth: false });
   else if (test === "altered") response = await api("/api/heroes", { headers: { Authorization: `Bearer ${token}alterado` } });
   else {
     const role = test === "agent" ? "agente" : "director";
