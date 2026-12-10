@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Centro de Mando del Multiverso</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main id="loginScreen" class="login-screen">
+    <section class="login-card">
+      <span class="eyebrow">ACCESO INTERDIMENSIONAL</span>
+      <h1>Centro de Mando del <span>Multiverso</span></h1>
+      <p>Identifícate para acceder al registro multidimensional.</p>
+      <a class="oauth github" href="/auth/github?rol=agente">Iniciar sesión con GitHub</a>
+      <a class="oauth google" href="/auth/google?rol=agente">Iniciar sesión con Google</a>
+    </section>
+  </main>
+
+  <main id="appScreen" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand"><strong>MV</strong><span>CENTRO DE MANDO</span></div>
+      <nav>
+        <button class="tab active" data-tab="heroes">Héroes</button>
+        <button class="tab" data-tab="misiones">Misiones</button>
+        <button class="tab" data-tab="artefactos">Artefactos</button>
+      </nav>
+      <button id="logoutBtn" class="logout">Cerrar sesión</button>
+    </aside>
+
+    <section class="content">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">OPERACIÓN ACTIVA</span>
+          <h1 id="sectionTitle">Héroes</h1>
+        </div>
+        <div class="user-chip"><span id="roleBadge">AGENTE</span><span id="userName"></span></div>
+      </header>
+      <div id="alertBox" class="alert hidden"></div>
+      <div id="cards" class="cards"></div>
+    </section>
+
+    <aside class="deploy-panel">
+      <h2>Despliegue</h2>
+      <div class="deploy-stats">
+        <span><b id="heroCount">0</b> Héroes</span>
+        <span><b id="artifactCount">0</b> Artefactos</span>
+      </div>
+      <div id="selectedList" class="selected-list">Sin elementos seleccionados</div>
+      <label>Misión destino
+        <select id="missionSelect"></select>
+      </label>
+      <div class="power-row">Poder total <strong id="totalPower">0</strong></div>
+      <button id="deployBtn">Confirmar Despliegue</button>
+    </aside>
+
+    <section class="jwt-panel">
+      <details>
+        <summary>Modo Diagnóstico JWT</summary>
+        <div class="jwt-grid">
+          <div><h3>Token activo</h3><textarea id="tokenView" readonly></textarea></div>
+          <div><h3>Header</h3><pre id="headerView"></pre><h3>Payload</h3><pre id="payloadView"></pre></div>
+        </div>
+        <div class="diagnostics">
+          <button data-test="none">Probar petición sin token (401)</button>
+          <button data-test="altered">Simular token alterado (401)</button>
+          <button data-test="agent">Probar acción con rol Agente (403)</button>
+          <button data-test="director">Probar acción con rol Director (200/201)</button>
+        </div>
+        <pre id="rawResponse" class="raw-response">Respuesta HTTP aparecerá aquí.</pre>
+      </details>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
